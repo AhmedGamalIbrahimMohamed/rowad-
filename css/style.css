@@ -2147,9 +2147,10 @@ p, span, div {
   }
 }
 
-/* Show desktop menu on tablets */
-@media (min-width: 769px) and (max-width: 991px) {
+/* Show desktop menu on tablets and hide mobile menu button */
+@media (min-width: 768px) {
   .mobile-menu-btn,
+  .navbar-toggler,
   .mobile-drawer,
   .mobile-drawer-overlay {
     display: none !important;
@@ -2157,15 +2158,6 @@ p, span, div {
   
   .desktop-menu {
     display: flex !important;
-  }
-}
-
-/* Show desktop menu on desktop */
-@media (min-width: 992px) {
-  .mobile-menu-btn,
-  .mobile-drawer,
-  .mobile-drawer-overlay {
-    display: none !important;
   }
 }
 
@@ -2992,7 +2984,7 @@ body.drawer-open {
   }
   
   .hero p {
-    font-size: 0.95rem;
+    font-size: 1.5rem;
   }
   
   .hero .hero-img-wrap img {

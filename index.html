@@ -80,8 +80,8 @@
 							الحجز حتى تسجيل الخروج.<br>نوفّر لك إدارة متكاملة ترفع دخلك وتريح بالك، بأسلوب احترافي
 							وتجربة ضيف استثنائية.</p>
 						<p class="d-flex gap-3 flex-wrap animate-element slide-up" data-delay="1800">
-							<a href="#" class="btn btn-secondary animate-element scale-in" data-delay="2000"> اطلب إدارة شقتك</a>
-							<a href="#" class="btn btn-white-outline animate-element scale-in" data-delay="2200"> تعرّف على خدماتنا</a>
+							<a href="#units" class="btn btn-secondary animate-element scale-in" data-delay="2000"> اطلب إدارة شقتك</a>
+							<a href="#services" class="btn btn-white-outline animate-element scale-in" data-delay="2200"> تعرّف على خدماتنا</a>
 						</p>
 					</div>
 				</div>
@@ -458,6 +458,22 @@
 			}
 		}
 
+		// Smooth scroll to sections without keeping hash in URL
+		function smoothScrollToSection(e, targetId) {
+			e.preventDefault();
+			const targetSection = document.querySelector(targetId);
+			if (targetSection) {
+				targetSection.scrollIntoView({
+					behavior: 'smooth',
+					block: 'start'
+				});
+				// Remove hash from URL after scrolling
+				setTimeout(() => {
+					history.replaceState(null, null, ' ');
+				}, 100);
+			}
+		}
+
 		// Initialize read more functionality when page loads
 		document.addEventListener('DOMContentLoaded', function () {
 			console.log('Page loaded, initializing read more...');
@@ -476,6 +492,17 @@
 					behavior: 'auto'
 				});
 			}
+
+			// Add smooth scroll to all navigation links
+			const allNavLinks = document.querySelectorAll('a[href^="#"]');
+			allNavLinks.forEach(link => {
+				link.addEventListener('click', function(e) {
+					const targetId = this.getAttribute('href');
+					if (targetId && targetId !== '#') {
+						smoothScrollToSection(e, targetId);
+					}
+				});
+			});
 
 			// Initialize collapsed state for all service lists
 			const serviceLists = document.querySelectorAll('.service-list-collapsed');
