@@ -466,6 +466,217 @@ a:hover {
   opacity: 0.9;
 }
 
+/* ===== FEATURES SHOWCASE SECTION ===== */
+.features-showcase {
+  padding: 5rem 0 7rem;
+  background: linear-gradient(180deg, #fcfcf3 0%, #f5f5ec 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.features-showcase::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(74, 110, 56, 0.03) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(237, 231, 141, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.feature-card {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #4a6e38, #ede78d, #4a6e38);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.5s ease;
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(74, 110, 56, 0.15);
+  border-color: rgba(74, 110, 56, 0.2);
+}
+
+.feature-image {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8f0e6, #dce5e4);
+}
+
+.feature-image img {
+  width: 100%;
+  height: 103%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(1);
+  background: #ffffff;
+}
+
+.feature-card:hover .feature-image img {
+  transform: scale(1.05);
+  filter: brightness(0.95);
+}
+
+.feature-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.feature-card:hover .feature-overlay {
+  opacity: 0;
+}
+
+.overlay-content i {
+  font-size: 4rem;
+  color: #ede78d;
+  animation: bounceIcon 0.6s ease;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+}
+
+.feature-content {
+  padding: 2rem 1.75rem 2.5rem;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, #ffffff, #fafafa);
+}
+
+.feature-title {
+  font-family: "Cairo", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4a6e38;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.feature-card:hover .feature-title {
+  color: #2c4222;
+}
+
+.feature-description {
+  font-family: "Cairo", sans-serif;
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.feature-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: rgba(74, 110, 56, 0.05);
+  border-radius: 12px;
+  border: 2px solid rgba(74, 110, 56, 0.1);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-highlight {
+  background: rgba(74, 110, 56, 0.1);
+  border-color: rgba(74, 110, 56, 0.3);
+}
+
+.feature-highlight i {
+  font-size: 1.25rem;
+  color: #4a6e38;
+}
+
+.feature-highlight span {
+  font-family: "Cairo", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #18170e;
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+  .features-showcase {
+    padding: 4rem 0 5rem;
+  }
+  
+  .feature-image {
+    height: 450px;
+  }
+  
+  .feature-title {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .features-showcase {
+    padding: 3rem 0 4rem;
+  }
+  
+  .feature-image {
+    height: 400px;
+  }
+  
+  .feature-card {
+    margin-bottom: 1.5rem;
+  }
+  
+  .feature-content {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+  
+  .overlay-content i {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .feature-image {
+    height: 380px;
+  }
+}
+/* ===== END FEATURES SHOWCASE SECTION ===== */
+
 /* Services Section */
 .services-section {
   padding-bottom: 9rem;
